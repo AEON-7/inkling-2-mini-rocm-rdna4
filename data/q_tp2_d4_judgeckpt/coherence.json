@@ -1,0 +1,62 @@
+[
+ {
+  "prompt": "In two sentences, what causes the seasons on Earth?",
+  "reasoning_len": 724,
+  "content": "Earth’s seasons are caused by its tilted axis as it orbits the Sun. That tilt changes how directly sunlight strikes different hemispheres and how long the days are, producing spring, summer, autumn, and winter.",
+  "finish": "stop",
+  "usage": {
+   "prompt_tokens": 27,
+   "total_tokens": 259,
+   "completion_tokens": 232,
+   "completion_tokens_details": {
+    "reasoning_tokens": 175
+   }
+  },
+  "s": 2.4
+ },
+ {
+  "prompt": "Write a Python function is_prime(n) with a docstring.",
+  "reasoning_len": 2121,
+  "content": "```python\nfrom math import isqrt\n\ndef is_prime(n):\n    \"\"\"\n    Return True if n is a prime number, otherwise False.\n\n    Args:\n        n (int): The integer to test.\n\n    Returns:\n        bool: True if n is prime, False otherwise.\n\n    Raises:\n        TypeError: If n is not an integer.\n    \"\"\"\n    if not isinstance(n, int) or isinstance(n, bool):\n        raise TypeError(\"n must be an integer\")\n\n    if n < 2:\n        return False\n    if n == 2:\n        return True\n    if n % 2 == 0:\n        return False\n\n    for i in range(3, isqrt(n) + 1, 2):\n        if n % i == 0:\n            return False\n\n    return True\n```",
+  "finish": "stop",
+  "usage": {
+   "prompt_tokens": 30,
+   "total_tokens": 885,
+   "completion_tokens": 855,
+   "completion_tokens_details": {
+    "reasoning_tokens": 637
+   }
+  },
+  "s": 7.0
+ },
+ {
+  "prompt": "Translate to French: The library opens at nine tomorrow morning.",
+  "reasoning_len": 800,
+  "content": "La bibliothèque ouvre à neuf heures demain matin.",
+  "finish": "stop",
+  "usage": {
+   "prompt_tokens": 28,
+   "total_tokens": 238,
+   "completion_tokens": 210,
+   "completion_tokens_details": {
+    "reasoning_tokens": 193
+   }
+  },
+  "s": 2.1
+ },
+ {
+  "prompt": "A train leaves at 3:40 pm and the trip takes 2 h 35 min. When does it arrive? Answer briefly.",
+  "reasoning_len": 339,
+  "content": "6:15 pm",
+  "finish": "stop",
+  "usage": {
+   "prompt_tokens": 43,
+   "total_tokens": 200,
+   "completion_tokens": 157,
+   "completion_tokens_details": {
+    "reasoning_tokens": 146
+   }
+  },
+  "s": 1.3
+ }
+]

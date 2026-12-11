@@ -1,0 +1,152 @@
+{
+ "tag": "tp1x2_d0",
+ "ports": [
+  "8017",
+  "8018"
+ ],
+ "model": "Inkling-2-Mini",
+ "temp": 0.6,
+ "max_tokens": 384,
+ "nprompt": 8,
+ "conc": 8,
+ "ignore_eos": true,
+ "ts": "2026-12-10 12:12:02 -06:00",
+ "cells": [
+  {
+   "category": "math",
+   "single": {
+    "net_tok_s": 52.73,
+    "mean_decode_tok_s": 53.81,
+    "ttft_ms_mean": 164.6,
+    "spec": {
+     "drafts": 0,
+     "draft_tokens": 0,
+     "accepted": 0,
+     "acceptance_rate": null,
+     "accepted_tokens_per_step": null,
+     "per_pos_acceptance": {}
+    }
+   },
+   "conc8": {
+    "net_tok_s": 108.15,
+    "per_stream_tok_s": 13.61,
+    "ttft_ms_p50": 291.0,
+    "ttft_ms_p90": 301.5,
+    "spec": {
+     "drafts": 0,
+     "draft_tokens": 0,
+     "accepted": 0,
+     "acceptance_rate": null,
+     "accepted_tokens_per_step": null,
+     "per_pos_acceptance": {}
+    }
+   },
+   "samples": [
+    "The user wants me to solve a math problem. Let me reason.\n\nBaldur gets 5 pails every morning and 6 pails every afternoon. Total pails per day = 5 + 6 = 11 pails. Each pail contains 5 liters. Total liters = 11 × 5 = 55 liters.\n\nNeed to end with \"The final answer is [answer]\". The answer should probably be 55 liters. Format: \"The final answer is 55 liters\" or \"The final answer is 55 liters of water\"",
+    "We need answer math word problem. Need reason. Let's parse carefully.\n\nProblem: John wins an award at work. The award has a 1 time monetary reward of $5000 and a 5% raise in salary. If he makes 2000 a week, every week of the year and he got the award on the first day of the year how much money did he make that year?\n\nNeed determine year weeks. \"every week of the year\" likely 52 weeks. He got award"
+   ]
+  },
+  {
+   "category": "code",
+   "single": {
+    "net_tok_s": 53.08,
+    "mean_decode_tok_s": 53.85,
+    "ttft_ms_mean": 122.0,
+    "spec": {
+     "drafts": 0,
+     "draft_tokens": 0,
+     "accepted": 0,
+     "acceptance_rate": null,
+     "accepted_tokens_per_step": null,
+     "per_pos_acceptance": {}
+    }
+   },
+   "conc8": {
+    "net_tok_s": 99.96,
+    "per_stream_tok_s": 12.59,
+    "ttft_ms_p50": 292.0,
+    "ttft_ms_p90": 878.1,
+    "spec": {
+     "drafts": 0,
+     "draft_tokens": 0,
+     "accepted": 0,
+     "acceptance_rate": null,
+     "accepted_tokens_per_step": null,
+     "per_pos_acceptance": {}
+    }
+   },
+   "samples": [
+    "The user wants a Python function that parses ISO-8601 durations like 'P3DT4H5M' into seconds, plus tests. Let me think about ISO-8601 duration format.\n\nISO-8601 duration format:\n- `P` prefix (period)\n- `PnYnMnDTnHnMnS` components:\n  - Years: `Y`\n  - Months: `M`\n  - Days: `D`\n  - Hours: `H`\n  - Minutes: `M`\n  - Seconds: `S`\n- `T` separator between date part and time part\n- Signs: can have a leading",
+    "The user asks to implement an LRU cache class in Python without functools, with get/put in O(1). Explain briefly.\n\nNeed provide code and brief explanation. Need think through details.\n\nClassic design: OrderedDict is O(1) but uses functools? No, OrderedDict is collections, not functools. But user says without functools; can use collections.OrderedDict. However maybe they want implement from scratch"
+   ]
+  },
+  {
+   "category": "judge",
+   "single": {
+    "net_tok_s": 53.02,
+    "mean_decode_tok_s": 53.8,
+    "ttft_ms_mean": 124.3,
+    "spec": {
+     "drafts": 0,
+     "draft_tokens": 0,
+     "accepted": 0,
+     "acceptance_rate": null,
+     "accepted_tokens_per_step": null,
+     "per_pos_acceptance": {}
+    }
+   },
+   "conc8": {
+    "net_tok_s": 103.45,
+    "per_stream_tok_s": 12.99,
+    "ttft_ms_p50": 298.4,
+    "ttft_ms_p90": 317.4,
+    "spec": {
+     "drafts": 0,
+     "draft_tokens": 0,
+     "accepted": 0,
+     "acceptance_rate": null,
+     "accepted_tokens_per_step": null,
+     "per_pos_acceptance": {}
+    }
+   },
+   "samples": [
+    "The user wants me to score the response to the prompt \"Explain why the sky is blue\" on a 1-10 scale for helpfulness, correctness and completeness. Reply ONLY with JSON: {\"score\": <int>, \"reason\": \"<one sentence>\"}.\n\nThe response says \"Because the ocean reflects onto it.\" This is incorrect. The sky is blue due to Rayleigh scattering of sunlight by air molecules; shorter wavelengths (blue) scatter m",
+    "The user wants strict grading. Need determine correctness: 17*23 = 17*20 +17*3 =340+51=391. Correct. Response is concise and complete. Score likely 10. Need only JSON. Ensure no extra text. Reason one sentence. Need be strict: response gives answer only, which is exactly what asked. Helpfulness correctness completeness high. Score 10.{\"score\": 10, \"reason\": \"The response correctly computes 17*23 a"
+   ]
+  },
+  {
+   "category": "chat",
+   "single": {
+    "net_tok_s": 53.17,
+    "mean_decode_tok_s": 53.84,
+    "ttft_ms_mean": 108.5,
+    "spec": {
+     "drafts": 0,
+     "draft_tokens": 0,
+     "accepted": 0,
+     "acceptance_rate": null,
+     "accepted_tokens_per_step": null,
+     "per_pos_acceptance": {}
+    }
+   },
+   "conc8": {
+    "net_tok_s": 106.62,
+    "per_stream_tok_s": 13.52,
+    "ttft_ms_p50": 263.2,
+    "ttft_ms_p90": 320.2,
+    "spec": {
+     "drafts": 0,
+     "draft_tokens": 0,
+     "accepted": 0,
+     "acceptance_rate": null,
+     "accepted_tokens_per_step": null,
+     "per_pos_acceptance": {}
+    }
+   },
+   "samples": [
+    "The user wants a short story about a lighthouse keeper who finds a message in a bottle. This is a creative writing request. Let me think about what makes this story compelling.\n\nKey elements:\n- Lighthouse keeper: solitary, coastal, watchful, often melancholic or introspective\n- Message in a bottle: mysterious, contains hope/warning/love/confession/etc.\n\nI should aim for literary quality—evocative ",
+    "The user wants a melancholy poem about the last train of the night. This is a creative writing request. I should write a poem that evokes sadness, loneliness, end-of-day feelings, perhaps themes of departure, solitude, memory, and fleeting time.\n\nLet me think about the imagery:\n- The last train: emptiness, few passengers, the darkness of night\n- Sounds: whistle, rails, clacking\n- Lights: the train"
+   ]
+  }
+ ]
+}

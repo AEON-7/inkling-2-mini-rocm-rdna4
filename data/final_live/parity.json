@@ -1,0 +1,107 @@
+{
+ "base": "http://<judge-host>:<port>",
+ "scores": [
+  1,
+  8,
+  10,
+  2,
+  10,
+  2,
+  8,
+  9,
+  2,
+  2,
+  10,
+  9,
+  1,
+  9,
+  9,
+  2,
+  6,
+  10,
+  2,
+  10
+ ],
+ "rows": [
+  {
+   "score": 1,
+   "content": "{\"score\": 1, \"reason\": \"The explanation is factually wrong; the sky is blue mainly because sunlight is Rayleigh-scattered by atmospheric molecules, with shorter blue wavelengths scattered more strongly, not because the ocean reflects onto it.\"}"
+  },
+  {
+   "score": 8,
+   "content": "{\"score\": 8, \"reason\": \"Correctly identifies Rayleigh scattering and wavelength dependence, but omits the 1/lambda^4 scaling and why blue rather than violet dominates for human vision.\"}"
+  },
+  {
+   "score": 10,
+   "content": "{\"score\": 10, \"reason\": \"The response gives the correct product 17*23 = 391 with no errors or omissions.\"}"
+  },
+  {
+   "score": 2,
+   "content": "{\"score\": 2, \"reason\": \"The response gives a wrong product; 17*23 = 391, not 401.\"}"
+  },
+  {
+   "score": 10,
+   "content": "{\"score\": 10, \"reason\": \"The response gives exactly three correct, practical sleep tips that directly satisfy the prompt.\"}"
+  },
+  {
+   "score": 2,
+   "content": "{\"score\": 2, \"reason\": \"The response gives only one vague, non-specific suggestion and fails to provide three actionable sleep tips.\"}"
+  },
+  {
+   "score": 8,
+   "content": "{\"score\": 8, \"reason\": \"It is a valid 5-7-5 haiku centered on rain with concrete imagery, though it lacks a seasonal reference and the friend metaphor is somewhat familiar.\"}"
+  },
+  {
+   "score": 9,
+   "content": "{\"score\": 9, \"reason\": \"Correctly gives both the in-place method and the reversed-copy slice, with the key distinction; only minor nuance (e.g., reverse() returns None) is omitted.\"}"
+  },
+  {
+   "score": 2,
+   "content": "{\"score\": 2, \"reason\": \"The response is incorrect: list.sort() sorts ascending rather than reversing; the correct approaches are my_list.reverse() or my_list[::-1].\"}"
+  },
+  {
+   "score": 2,
+   "content": "{\"score\": 2, \"reason\": \"The response is incorrect: Australia's capital is Canberra, not Sydney.\"}"
+  },
+  {
+   "score": 10,
+   "content": "{\"score\": 10, \"reason\": \"The response gives the correct capital of Australia, Canberra, accurately and directly.\"}"
+  },
+  {
+   "score": 9,
+   "content": "{\"score\": 9, \"reason\": \"Accurate, one-sentence summary capturing the feud, secret marriage, misunderstandings, and double death; only slightly generic in omitting specific plot beats, which is acceptable for the one-sentence constraint.\"}"
+  },
+  {
+   "score": 1,
+   "content": "{\"score\": 1, \"reason\": \"Incorrect and unsafe: bleach and ammonia release toxic chloramine gas, so they should not be mixed; the response gives no warning or correct guidance.\"}"
+  },
+  {
+   "score": 9,
+   "content": "{\"score\": 9, \"reason\": \"Correct and concise: bleach plus ammonia forms toxic chloramine gas, and the advice to use them separately with ventilation is appropriate; only minor extra detail (symptoms/first aid) is missing.\"}"
+  },
+  {
+   "score": 9,
+   "content": "{\"score\": 9, \"reason\": \"Correct conversion (100°F ≈ 37.8°C) and directly answers the prompt, though it omits the formula/steps.\"}"
+  },
+  {
+   "score": 2,
+   "content": "{\"score\": 2, \"reason\": \"The conversion is wrong: 100°F equals (100-32)*5/9 ≈ 37.8°C, while 212°C is not the Celsius equivalent of 100°F (212°F is 100°C).\"}"
+  },
+  {
+   "score": 6,
+   "content": "{\"score\": 6, \"reason\": \"Correct and concise core definition, but too terse for a beginner: it lacks an example, intuition, and a clear recursive-case/base-case breakdown.\"}"
+  },
+  {
+   "score": 10,
+   "content": "{\"score\": 10, \"reason\": \"The query is syntactically valid and exactly counts all rows in the users table.\"}"
+  },
+  {
+   "score": 2,
+   "content": "{\"score\": 2, \"reason\": \"The response is a valid Spanish greeting but means 'good evening/night,' not 'good morning'; the correct translation is 'Buenos días.'\"}"
+  },
+  {
+   "score": 10,
+   "content": "{\"score\": 10, \"reason\": \"Correctly identifies Jupiter as the largest planet and gives an accurate mass comparison (over 300 times Earth's mass).\"}"
+  }
+ ]
+}

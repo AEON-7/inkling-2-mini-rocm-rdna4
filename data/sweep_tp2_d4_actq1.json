@@ -1,0 +1,223 @@
+{
+ "tag": "tp2_d4_actq1",
+ "ports": [
+  "8016"
+ ],
+ "model": "Inkling-2-Mini",
+ "temp": 0.6,
+ "max_tokens": 384,
+ "nprompt": 8,
+ "conc": 8,
+ "ignore_eos": true,
+ "ts": "2026-12-10 12:45:14 -06:00",
+ "cells": [
+  {
+   "category": "math",
+   "single": {
+    "net_tok_s": 111.8,
+    "mean_decode_tok_s": 131.61,
+    "ttft_ms_mean": 504.8,
+    "spec": {
+     "drafts": 966.0,
+     "draft_tokens": 3864.0,
+     "accepted": 2109.0,
+     "acceptance_rate": 0.5458,
+     "accepted_tokens_per_step": 3.183,
+     "per_pos_acceptance": {
+      "vllm:spec_decode_num_accepted_tokens_per_pos_total[0]": 0.775,
+      "vllm:spec_decode_num_accepted_tokens_per_pos_total[1]": 0.59,
+      "vllm:spec_decode_num_accepted_tokens_per_pos_total[2]": 0.462,
+      "vllm:spec_decode_num_accepted_tokens_per_pos_total[3]": 0.356,
+      "vllm:spec_decode_num_verified_tokens_per_pos_total[0]": 1.0,
+      "vllm:spec_decode_num_verified_tokens_per_pos_total[1]": 1.0,
+      "vllm:spec_decode_num_verified_tokens_per_pos_total[2]": 1.0,
+      "vllm:spec_decode_num_verified_tokens_per_pos_total[3]": 1.0
+     }
+    }
+   },
+   "conc8": {
+    "net_tok_s": 511.14,
+    "per_stream_tok_s": 66.87,
+    "ttft_ms_p50": 194.1,
+    "ttft_ms_p90": 246.1,
+    "spec": {
+     "drafts": 1924.0,
+     "draft_tokens": 7696.0,
+     "accepted": 4224.0,
+     "acceptance_rate": 0.5489,
+     "accepted_tokens_per_step": 3.195,
+     "per_pos_acceptance": {
+      "vllm:spec_decode_num_accepted_tokens_per_pos_total[0]": 0.781,
+      "vllm:spec_decode_num_accepted_tokens_per_pos_total[1]": 0.586,
+      "vllm:spec_decode_num_accepted_tokens_per_pos_total[2]": 0.47,
+      "vllm:spec_decode_num_accepted_tokens_per_pos_total[3]": 0.359,
+      "vllm:spec_decode_num_verified_tokens_per_pos_total[0]": 1.0,
+      "vllm:spec_decode_num_verified_tokens_per_pos_total[1]": 1.0,
+      "vllm:spec_decode_num_verified_tokens_per_pos_total[2]": 1.0,
+      "vllm:spec_decode_num_verified_tokens_per_pos_total[3]": 1.0
+     }
+    }
+   },
+   "samples": [
+    "We need answer arithmetic. Need reason. Problem: Baldur gets water from a well. He gets 5 pails every morning and 6 pails every afternoon. Each pail contains 5 liters. How many liters every day? Total pails per day = 5+6=11. Liters = 11*5=55. Need final answer with exact format. We can include concise reasoning. Ensure final line exactly \"The final answer is 55 liters\" maybe [answer] response. The",
+    "We need answer math word problem. Need reason carefully. Problem: John wins an award at work. Award has 1 time monetary reward of $5000 and a 5% raise in salary. If he makes 2000 a week, every week of the year and he got the award on the first day of the year how much money did he make that year?\n\nNeed interpret: He makes $2000 a week every week of the year. Gets award on first day of year. Award:"
+   ]
+  },
+  {
+   "category": "code",
+   "single": {
+    "net_tok_s": 111.62,
+    "mean_decode_tok_s": 115.54,
+    "ttft_ms_mean": 96.4,
+    "spec": {
+     "drafts": 1093.0,
+     "draft_tokens": 4372.0,
+     "accepted": 1982.0,
+     "acceptance_rate": 0.4533,
+     "accepted_tokens_per_step": 2.813,
+     "per_pos_acceptance": {
+      "vllm:spec_decode_num_accepted_tokens_per_pos_total[0]": 0.717,
+      "vllm:spec_decode_num_accepted_tokens_per_pos_total[1]": 0.502,
+      "vllm:spec_decode_num_accepted_tokens_per_pos_total[2]": 0.357,
+      "vllm:spec_decode_num_accepted_tokens_per_pos_total[3]": 0.237,
+      "vllm:spec_decode_num_verified_tokens_per_pos_total[0]": 1.0,
+      "vllm:spec_decode_num_verified_tokens_per_pos_total[1]": 1.0,
+      "vllm:spec_decode_num_verified_tokens_per_pos_total[2]": 1.0,
+      "vllm:spec_decode_num_verified_tokens_per_pos_total[3]": 1.0
+     }
+    }
+   },
+   "conc8": {
+    "net_tok_s": 405.73,
+    "per_stream_tok_s": 53.39,
+    "ttft_ms_p50": 215.6,
+    "ttft_ms_p90": 254.2,
+    "spec": {
+     "drafts": 2277.0,
+     "draft_tokens": 9108.0,
+     "accepted": 3880.0,
+     "acceptance_rate": 0.426,
+     "accepted_tokens_per_step": 2.704,
+     "per_pos_acceptance": {
+      "vllm:spec_decode_num_accepted_tokens_per_pos_total[0]": 0.718,
+      "vllm:spec_decode_num_accepted_tokens_per_pos_total[1]": 0.467,
+      "vllm:spec_decode_num_accepted_tokens_per_pos_total[2]": 0.318,
+      "vllm:spec_decode_num_accepted_tokens_per_pos_total[3]": 0.201,
+      "vllm:spec_decode_num_verified_tokens_per_pos_total[0]": 1.0,
+      "vllm:spec_decode_num_verified_tokens_per_pos_total[1]": 1.0,
+      "vllm:spec_decode_num_verified_tokens_per_pos_total[2]": 1.0,
+      "vllm:spec_decode_num_verified_tokens_per_pos_total[3]": 1.0
+     }
+    }
+   },
+   "samples": [
+    "The user wants a Python function that parses an ISO-8601 duration like 'P3DT4H5M' into seconds, with tests.\n\nLet me think about ISO-8601 duration format:\n- Duration format: `PnYnMnDTnHnMnS`\n- P = period\n- Y = years\n- M = months\n- D = days\n- T = time separator\n- H = hours\n- M = minutes\n- S = seconds\n\nNote: M is used both for months (before T) and minutes (after T). Also there can be fractional seco",
+    "The user wants an LRU cache implementation in Python without functools, with get/put in O(1). Need to explain briefly.\n\nStandard approach: OrderedDict? But \"without functools\" — OrderedDict is from collections, not functools, so it's allowed. But maybe they want to implement it manually with a doubly linked list + hash map. The phrase \"without functools\" likely means don't use functools.lru_cache."
+   ]
+  },
+  {
+   "category": "judge",
+   "single": {
+    "net_tok_s": 107.51,
+    "mean_decode_tok_s": 111.64,
+    "ttft_ms_mean": 90.2,
+    "spec": {
+     "drafts": 1144.0,
+     "draft_tokens": 4576.0,
+     "accepted": 1939.0,
+     "acceptance_rate": 0.4237,
+     "accepted_tokens_per_step": 2.695,
+     "per_pos_acceptance": {
+      "vllm:spec_decode_num_accepted_tokens_per_pos_total[0]": 0.676,
+      "vllm:spec_decode_num_accepted_tokens_per_pos_total[1]": 0.467,
+      "vllm:spec_decode_num_accepted_tokens_per_pos_total[2]": 0.325,
+      "vllm:spec_decode_num_accepted_tokens_per_pos_total[3]": 0.227,
+      "vllm:spec_decode_num_verified_tokens_per_pos_total[0]": 1.0,
+      "vllm:spec_decode_num_verified_tokens_per_pos_total[1]": 1.0,
+      "vllm:spec_decode_num_verified_tokens_per_pos_total[2]": 1.0,
+      "vllm:spec_decode_num_verified_tokens_per_pos_total[3]": 1.0
+     }
+    }
+   },
+   "conc8": {
+    "net_tok_s": 370.11,
+    "per_stream_tok_s": 53.1,
+    "ttft_ms_p50": 203.6,
+    "ttft_ms_p90": 222.8,
+    "spec": {
+     "drafts": 2403.0,
+     "draft_tokens": 9612.0,
+     "accepted": 3750.0,
+     "acceptance_rate": 0.3901,
+     "accepted_tokens_per_step": 2.561,
+     "per_pos_acceptance": {
+      "vllm:spec_decode_num_accepted_tokens_per_pos_total[0]": 0.633,
+      "vllm:spec_decode_num_accepted_tokens_per_pos_total[1]": 0.429,
+      "vllm:spec_decode_num_accepted_tokens_per_pos_total[2]": 0.298,
+      "vllm:spec_decode_num_accepted_tokens_per_pos_total[3]": 0.201,
+      "vllm:spec_decode_num_verified_tokens_per_pos_total[0]": 1.0,
+      "vllm:spec_decode_num_verified_tokens_per_pos_total[1]": 1.0,
+      "vllm:spec_decode_num_verified_tokens_per_pos_total[2]": 1.0,
+      "vllm:spec_decode_num_verified_tokens_per_pos_total[3]": 1.0
+     }
+    }
+   },
+   "samples": [
+    "The user wants me to score a response to a prompt. Need reply only JSON with score and reason. Need evaluate. Prompt: Explain why the sky is blue. Response: \"Because the ocean reflects onto it.\" This is incorrect. Sky blue due to Rayleigh scattering of sunlight by air molecules; ocean reflection not primary. Helpfulness/correctness/completeness low. Need strict grader. Score maybe 1 or 2. It is no",
+    "The user wants me to grade the response to the prompt. The prompt asks \"What is 17*23?\" and the response says \"17*23 = 391.\"\n\nLet me compute: 17*23 = 17*20 + 17*3 = 340 + 51 = 391. Yes, that's correct.\n\nThe response is concise and correct. It's helpful and complete. Score should be high, maybe 10. It directly answers. No need for more. Strict grader: correctness 10. Helpfulness: gives answer. Comp"
+   ]
+  },
+  {
+   "category": "chat",
+   "single": {
+    "net_tok_s": 80.51,
+    "mean_decode_tok_s": 82.23,
+    "ttft_ms_mean": 87.0,
+    "spec": {
+     "drafts": 1539.0,
+     "draft_tokens": 6156.0,
+     "accepted": 1531.0,
+     "acceptance_rate": 0.2487,
+     "accepted_tokens_per_step": 1.995,
+     "per_pos_acceptance": {
+      "vllm:spec_decode_num_accepted_tokens_per_pos_total[0]": 0.529,
+      "vllm:spec_decode_num_accepted_tokens_per_pos_total[1]": 0.265,
+      "vllm:spec_decode_num_accepted_tokens_per_pos_total[2]": 0.133,
+      "vllm:spec_decode_num_accepted_tokens_per_pos_total[3]": 0.068,
+      "vllm:spec_decode_num_verified_tokens_per_pos_total[0]": 1.0,
+      "vllm:spec_decode_num_verified_tokens_per_pos_total[1]": 1.0,
+      "vllm:spec_decode_num_verified_tokens_per_pos_total[2]": 1.0,
+      "vllm:spec_decode_num_verified_tokens_per_pos_total[3]": 1.0
+     }
+    }
+   },
+   "conc8": {
+    "net_tok_s": 321.62,
+    "per_stream_tok_s": 42.29,
+    "ttft_ms_p50": 205.3,
+    "ttft_ms_p90": 280.2,
+    "spec": {
+     "drafts": 3080.0,
+     "draft_tokens": 12320.0,
+     "accepted": 3061.0,
+     "acceptance_rate": 0.2485,
+     "accepted_tokens_per_step": 1.994,
+     "per_pos_acceptance": {
+      "vllm:spec_decode_num_accepted_tokens_per_pos_total[0]": 0.53,
+      "vllm:spec_decode_num_accepted_tokens_per_pos_total[1]": 0.263,
+      "vllm:spec_decode_num_accepted_tokens_per_pos_total[2]": 0.13,
+      "vllm:spec_decode_num_accepted_tokens_per_pos_total[3]": 0.071,
+      "vllm:spec_decode_num_verified_tokens_per_pos_total[0]": 1.0,
+      "vllm:spec_decode_num_verified_tokens_per_pos_total[1]": 1.0,
+      "vllm:spec_decode_num_verified_tokens_per_pos_total[2]": 1.0,
+      "vllm:spec_decode_num_verified_tokens_per_pos_total[3]": 1.0
+     }
+    }
+   },
+   "samples": [
+    "The user wants a short story about a lighthouse keeper who finds a message in a bottle. This is a creative writing request. I should write engaging fiction with good atmosphere, character, and a satisfying arc. Let me think about what makes this work well.\n\nKey elements:\n- Lighthouse keeper (isolated, solitary, watchful)\n- Message in a bottle (mystery, connection, longing, perhaps a twist)\n\nLet me",
+    "The user wants a melancholy poem about the last train of the night. This is a creative writing request. I should write something evocative, melancholic, with strong imagery. Let me think about the themes: departure, isolation, loneliness, the passage of time, the city asleep, the train as a symbol of journey/escape/longing.\n\nLet me craft a poem with attention to rhythm and sound. I'll aim for some"
+   ]
+  }
+ ]
+}

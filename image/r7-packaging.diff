@@ -1,0 +1,180 @@
+diff --git a/aeon/MANIFEST b/aeon/MANIFEST
+new file mode 100644
+index 000000000..865d563b0
+--- /dev/null
++++ b/aeon/MANIFEST
+@@ -0,0 +1,6 @@
++AEON Inkling-2-Mini ROCm DEV image manifest (r7-pr70848)
++Tag (local only, NOT pushed): aeon-local/aeon-vllm-ultimate-rocm:inkling2-r7-pr70848-dev-2026-12-07
++Source: vllm-project/vllm pull/70848/head 1d001add4 (main ea1e6f65f + PR), built from a local worktree
++Stack: upstream pins at that commit (TheRock ROCm SDK 10.1.0, torch 2.14.0+rocm10.1.0, Python 3.14), gfx1201
++Env: VLLM_ROCM_USE_AITER=0 HSA_ENABLE_SDMA=0 GPU_MAX_HW_QUEUES=1; never set expandable_segments.
++See /opt/aeon/NOTICE.pr70848 for attribution and what is not carried.
+diff --git a/aeon/NOTICE.pr70848 b/aeon/NOTICE.pr70848
+new file mode 100644
+index 000000000..2623c6bd4
+--- /dev/null
++++ b/aeon/NOTICE.pr70848
+@@ -0,0 +1,24 @@
++AEON vLLM Ultimate ROCm - inkling2-r7-pr70848 DEV image (not a release)
++
++This image is vLLM (Apache-2.0, Copyright contributors to the vLLM project)
++built from source at commit 1d001add440472dbbaf3c78b5a5a5f6dba168cd6, which is
++the head of the OPEN upstream pull request:
++
++  vllm-project/vllm#70848 "[ROCm][Model] Inkling 2 mini on RDNA"
++  author branch: GodRishUniverse/vllm inkling-2-mini
++  merged with vllm main at ea1e6f65f2fec8acafa150f4bea697fbee75bb61
++  builds on vllm-project/vllm#67685 (Inkling 2 Small on ROCm, by andysalerno)
++  and #69028 (Inkling 2 Mini), both already merged upstream.
++
++All Inkling ROCm model code in this image is upstream/PR code used as-is
++under Apache-2.0. Credit: PR #70848 author(s) and the #67685 / #69028 authors.
++
++AEON changes in this image are build/packaging only:
++  - docker-bake-rocm.hcl: gfx1201-only arch, AITER JIT prebuild off, local dev tag
++  - Dockerfile.rocm_base: AITER_PREBUILD_KERNELS / AITER_GPU_ARCHS args
++  - Dockerfile.rocm: aeon-inkling stage, env flags, /opt/aeon/entrypoint.sh
++    (unsets PYTORCH_*_ALLOC_CONF so expandable_segments cannot be enabled)
++
++NOT carried: AEON cleanroom patches 0006-0018 (research hooks, M2 gfx12 decode
++kernels, multi-variant ablation, batch-invariant MoE, DSpark GEMV, R5/R6). They do
++not apply onto the PR tree (0006 conflicts in amd/attention.py, loop.py, model.py).
+diff --git a/aeon/entrypoint.sh b/aeon/entrypoint.sh
+new file mode 100755
+index 000000000..0a4250da9
+--- /dev/null
++++ b/aeon/entrypoint.sh
+@@ -0,0 +1,4 @@
++#!/bin/bash
++# AEON Inkling serve wrapper. Unset allocator conf so expandable_segments cannot be on.
++unset PYTORCH_CUDA_ALLOC_CONF PYTORCH_HIP_ALLOC_CONF PYTORCH_ALLOC_CONF
++exec vllm serve "$@"
+diff --git a/docker/Dockerfile.rocm b/docker/Dockerfile.rocm
+index 396fdcead..d9dc2cdbc 100644
+--- a/docker/Dockerfile.rocm
++++ b/docker/Dockerfile.rocm
+@@ -616,6 +616,27 @@ ARG VLLM_VERSION
+ LABEL org.opencontainers.image.version=${VLLM_VERSION}
+ ENTRYPOINT ["vllm", "serve"]
+ 
++# AEON Inkling-2-Mini gfx1201 DEV image r7: upstream vLLM main + PR #70848 (not merged),
++# on the upstream-pinned TheRock stack (ROCm 10.1.0, torch 2.14.0). AEON patches 0006-0018 NOT carried.
++# PYTORCH_CUDA_ALLOC_CONF / PYTORCH_HIP_ALLOC_CONF / PYTORCH_ALLOC_CONF stay unset;
++# the entrypoint also unsets them. Never set expandable_segments.
++FROM vllm-openai AS aeon-inkling
++COPY --link aeon/MANIFEST /opt/aeon/MANIFEST
++COPY --link aeon/NOTICE.pr70848 /opt/aeon/NOTICE.pr70848
++COPY --link aeon/entrypoint.sh /opt/aeon/entrypoint.sh
++ENV PYTORCH_ROCM_ARCH=gfx1201 \
++    VLLM_TARGET_DEVICE=rocm \
++    VLLM_NO_USAGE_STATS=1 \
++    VLLM_ROCM_USE_AITER=0 \
++    HSA_ENABLE_SDMA=0 \
++    GPU_MAX_HW_QUEUES=1 \
++    TRITON_CACHE_DIR=/root/.cache/triton
++LABEL org.aeon.inkling2.source-commit="1d001add440472dbbaf3c78b5a5a5f6dba168cd6" \
++      org.aeon.inkling2.upstream-pr="vllm-project/vllm#70848 (GodRishUniverse/vllm inkling-2-mini, open)" \
++      org.aeon.inkling2.channel="dev" \
++      org.aeon.inkling2.stack="therock-rocm-10.1.0-torch-2.14.0-gfx1201"
++ENTRYPOINT ["/opt/aeon/entrypoint.sh"]
++
+ # Release check (cacheonly): vLLM imports offline and _C carries every arch of PYTORCH_ROCM_ARCH.
+ FROM vllm-openai AS openai-smoke
+ RUN --network=none so="$(python3 -c 'import os, vllm, vllm._C; print(os.path.dirname(vllm.__file__))')/_C.abi3.so" \
+diff --git a/docker/Dockerfile.rocm_base b/docker/Dockerfile.rocm_base
+index 4d0c44eca..23c3d449d 100644
+--- a/docker/Dockerfile.rocm_base
++++ b/docker/Dockerfile.rocm_base
+@@ -204,6 +204,13 @@ RUN mkdir -p /app/install && cp /app/flash-attention/dist/*.whl /app/install
+ FROM base AS build_aiter
+ ARG AITER_BRANCH
+ ARG AITER_REPO
++# Declared only in this stage so changing them does not bust base / FlashAttention / Triton cache.
++# AEON image sets VLLM_ROCM_USE_AITER=0, so the wheel is installed without the JIT prebuild
++# (which otherwise compiles gfx942/gfx950 modules for hours). Override to 1 / another arch
++# if a later image needs prebuilt AITER kernels. vLLM csrc and FlashAttention still use
++# PYTORCH_ROCM_ARCH / FA_ROCM_ARCH (gfx1201 in the AEON bake).
++ARG AITER_PREBUILD_KERNELS=1
++ARG AITER_GPU_ARCHS=""
+ RUN git clone --recursive --branch ${AITER_BRANCH} ${AITER_REPO}
+ RUN --mount=type=cache,target=/root/.cache/pip cd aiter \
+     && git submodule update --init --recursive \
+@@ -211,7 +218,7 @@ RUN --mount=type=cache,target=/root/.cache/pip cd aiter \
+ # AITER_USE_SYSTEM_TRITON keeps setup.py from resolving its own triton, which would
+ # displace the pinned one already installed in base.
+ RUN --mount=type=cache,target=/root/.cache/pip pip install pyyaml && cd aiter \
+-    && PREBUILD_KERNELS=1 AITER_USE_SYSTEM_TRITON=1 GPU_ARCHS=${AITER_ROCM_ARCH} python3 setup.py bdist_wheel --dist-dir=dist \
++    && PREBUILD_KERNELS=${AITER_PREBUILD_KERNELS} AITER_USE_SYSTEM_TRITON=1 GPU_ARCHS=${AITER_GPU_ARCHS:-${AITER_ROCM_ARCH}} python3 setup.py bdist_wheel --dist-dir=dist \
+     && ls /app/aiter/dist/*.whl
+ RUN mkdir -p /app/install && cp /app/aiter/dist/*.whl /app/install
+ 
+diff --git a/docker/docker-bake-rocm.hcl b/docker/docker-bake-rocm.hcl
+index f73bb933b..b802499a4 100644
+--- a/docker/docker-bake-rocm.hcl
++++ b/docker/docker-bake-rocm.hcl
+@@ -2,18 +2,27 @@
+ #   docker buildx bake -f docker/docker-bake-rocm.hcl                    # test image, everything from source
+ #   STACK_IMAGE=vllm/vllm-openai-rocm:base-nightly RUNTIME=vllm/vllm-openai-rocm:base-nightly \
+ #     docker buildx bake -f docker/docker-bake-rocm.hcl vllm-openai        # compile only vLLM
++#
++# AEON Inkling-2-Mini gfx1201 image (TheRock ROCm 10.0.0, torch 2.13.0+rocm10.0.0, Python 3.14):
++#   docker buildx bake -f docker/docker-bake-rocm.hcl aeon
++# Default AEON_ARCH is gfx1201 so the stack and vLLM kernels match the cleanroom venv.
++# Do not set expandable_segments. Keep at least 15% VRAM free on each GPU when serving.
+ variable "STACK"        { default = "rocm" }   # rocm: TheRock ROCm 10
+ variable "STACK_IMAGE"  { default = "" }       # prebuilt stack ref@digest; empty: build it in this graph
+ variable "STACK_WHEELS" { default = "" }       # that stack's -wheels image; empty: build it in this graph
+ variable "RUNTIME"      { default = "" }       # prebuilt runtime ref@digest; empty: build it in this graph
+ variable "TEST_DEPS"    { default = "" }       # prebuilt test-deps ref@digest; empty: build it in this graph
+-variable "CI_ARCH"      { default = "gfx90a;gfx942;gfx950;gfx1151;gfx1201" }  # MI250, MI300/325, MI355, Strix Halo, R9700: what CI can test
+-variable "TAG"          { default = "vllm-rocm:dev" }
++variable "CI_ARCH"      { default = "gfx1201" }  # AEON: Radeon AI PRO R9700; override for upstream CI
++variable "AEON_ARCH"    { default = "gfx1201" }
++variable "TAG"          { default = "aeon-local/aeon-vllm-ultimate-rocm:inkling2-r7-pr70848-dev-2026-12-07" }
++variable "PYTORCH_ROCM_ARCH" { default = "gfx1201" }
+ variable "PUSH"         { default = false }
+ variable "CACHE"        { default = "" }       # trusted cache repo (rocm/vllm-ci-cache): every CI build reads it
+ variable "CACHE_TO"     { default = "" }       # ref prefix this build writes ("" = none); build.sh sets it per repo
+ variable "AITER_SPEC"   { default = "" }       # pins the AITER nightly wheel (pip spec)
+ variable "AITER_NIGHTLY" { default = "" }      # "1": test the newest AITER nightly wheel
++variable "AITER_PREBUILD_KERNELS" { default = "0" }  # AEON: VLLM_ROCM_USE_AITER=0, skip JIT prebuild
++variable "AITER_GPU_ARCHS" { default = "gfx1201" }   # do not pass AITER_ROCM_ARCH (that ENV is on base)
+ variable "VLLM_VERSION" { default = "" }       # release: image version label (build.sh reuse check)
+ variable "CACHE_CI"     { default = true }     # false (PR builds): skip the full ci cache; compile-cache still exports
+ variable "BUILDKITE_COMMIT" { default = "" }   # the commit the kernel symbol map is stamped with
+@@ -58,7 +67,8 @@ target "_rocm" {
+ target "_stack" {
+   inherits   = ["_rocm"]
+   target     = "final"
+-  args       = { FA_ROCM_ARCH = CACHE == "" ? "" : CI_ARCH }   # release and local builds: every arch
++  args       = { FA_ROCM_ARCH = CACHE == "" ? "" : CI_ARCH, PYTORCH_ROCM_ARCH = PYTORCH_ROCM_ARCH,
++                 AITER_PREBUILD_KERNELS = AITER_PREBUILD_KERNELS, AITER_GPU_ARCHS = AITER_GPU_ARCHS }   # AEON default: gfx1201, no AITER JIT prebuild
+   tags       = [TAG]
+   cache-from = cfrom(["stack"])
+   cache-to   = cto("stack")
+@@ -97,7 +107,7 @@ target "_app" {
+   dockerfile = "docker/Dockerfile.rocm"
+   contexts   = ctx()
+   args       = { ARCH = "", AITER_SPEC = AITER_SPEC, AITER_NIGHTLY = AITER_NIGHTLY, VLLM_VERSION = VLLM_VERSION,
+-                 SCCACHE_BUCKET_NAME = SCCACHE_BUCKET_NAME, CI_ARCH = CI_ARCH }
++                 SCCACHE_BUCKET_NAME = SCCACHE_BUCKET_NAME, CI_ARCH = CI_ARCH, PYTORCH_ROCM_ARCH = PYTORCH_ROCM_ARCH }
+   # dev/csrc records are shared. Only release (CACHE = "") writes "release"; only CI "ci" and "compile".
+   cache-from = cfrom(CACHE == "" ? ["runtime", "release"] : ["runtime", "ci", "compile"])
+ }
+@@ -160,6 +170,14 @@ target "version" {
+   output   = ["type=local,dest=.rocm-version"]
+ }
+ 
+-group "default" { targets = ["test"] }
++# AEON Inkling image: vllm-openai plus /opt/aeon tools, patches, MANIFEST, and env.sh flags.
++target "aeon" {
++  inherits = ["_app"]
++  target   = "aeon-inkling"
++  tags     = [TAG]
++}
++
++group "default" { targets = ["aeon"] }
++group "aeon"    { targets = ["aeon"] }
+ group "base"    { targets = ["stack-${STACK}", "stack-wheels"] }   # build.sh pushes runtime separately (own key)
+ group "ci"      { targets = ["test", "test-smoke", "compile-cache", "vllm-wheel"] }

@@ -1,0 +1,151 @@
+{
+ "tag": "tp2_d0",
+ "ports": [
+  "8016"
+ ],
+ "model": "Inkling-2-Mini",
+ "temp": 0.6,
+ "max_tokens": 384,
+ "nprompt": 8,
+ "conc": 8,
+ "ignore_eos": true,
+ "ts": "2026-12-10 11:32:59 -06:00",
+ "cells": [
+  {
+   "category": "math",
+   "single": {
+    "net_tok_s": 64.26,
+    "mean_decode_tok_s": 65.29,
+    "ttft_ms_mean": 109.0,
+    "spec": {
+     "drafts": 0,
+     "draft_tokens": 0,
+     "accepted": 0,
+     "acceptance_rate": null,
+     "accepted_tokens_per_step": null,
+     "per_pos_acceptance": {}
+    }
+   },
+   "conc8": {
+    "net_tok_s": 275.26,
+    "per_stream_tok_s": 34.46,
+    "ttft_ms_p50": 926.8,
+    "ttft_ms_p90": 967.7,
+    "spec": {
+     "drafts": 0,
+     "draft_tokens": 0,
+     "accepted": 0,
+     "acceptance_rate": null,
+     "accepted_tokens_per_step": null,
+     "per_pos_acceptance": {}
+    }
+   },
+   "samples": [
+    "The problem: Baldur gets 5 pails every morning and 6 pails every afternoon. Each pail contains 5 liters. How many liters every day?\n\nMorning: 5 pails * 5 liters = 25 liters.\nAfternoon: 6 pails * 5 liters = 30 liters.\nTotal per day: 25 + 30 = 55 liters.\nAlternatively: (5+6) pails = 11 pails * 5 liters = 55 liters.\n\nFinal answer: 55 liters. Need response end with exact phrase \"The final answer is [a",
+    "We need answer math word problem. Need reason. Let's parse carefully.\n\nProblem: John wins an award at work. The award has a 1 time monetary reward of $5000 and a 5% raise in salary. If he makes 2000 a week, every week of the year and he got the award on the first day of the year how much money did he make that year?\n\nWe need compute total money made that year. He makes $2000/week every week of the"
+   ]
+  },
+  {
+   "category": "code",
+   "single": {
+    "net_tok_s": 63.03,
+    "mean_decode_tok_s": 65.18,
+    "ttft_ms_mean": 216.2,
+    "spec": {
+     "drafts": 0,
+     "draft_tokens": 0,
+     "accepted": 0,
+     "acceptance_rate": null,
+     "accepted_tokens_per_step": null,
+     "per_pos_acceptance": {}
+    }
+   },
+   "conc8": {
+    "net_tok_s": 264.73,
+    "per_stream_tok_s": 33.1,
+    "ttft_ms_p50": 204.7,
+    "ttft_ms_p90": 205.6,
+    "spec": {
+     "drafts": 0,
+     "draft_tokens": 0,
+     "accepted": 0,
+     "acceptance_rate": null,
+     "accepted_tokens_per_step": null,
+     "per_pos_acceptance": {}
+    }
+   },
+   "samples": [
+    "The user wants a Python function that parses ISO-8601 durations like 'P3DT4H5M' into seconds, with tests.\n\nISO-8601 duration format:\n- P (period)\n- PnYnMnDTnHnMnS (with year, month, day, hour, minute, second components)\n- Actually full format: P[n]Y[n]M[n]DT[n]H[n]M[n]S\n- Year and month are not fixed lengths (months vary), so converting years/months to seconds is ambiguous. Common approach: either",
+    "The user wants an LRU cache class in Python without functools, with O(1) get/put. This is a classic data structure problem. The standard solution uses an OrderedDict, but wait — \"without functools\" — OrderedDict is in collections, not functools, so that's allowed. But maybe they want a hand-rolled doubly linked list + hash map for O(1) truly, or OrderedDict which is implemented in C and gives O(1)"
+   ]
+  },
+  {
+   "category": "judge",
+   "single": {
+    "net_tok_s": 64.4,
+    "mean_decode_tok_s": 65.21,
+    "ttft_ms_mean": 88.7,
+    "spec": {
+     "drafts": 0,
+     "draft_tokens": 0,
+     "accepted": 0,
+     "acceptance_rate": null,
+     "accepted_tokens_per_step": null,
+     "per_pos_acceptance": {}
+    }
+   },
+   "conc8": {
+    "net_tok_s": 270.89,
+    "per_stream_tok_s": 33.87,
+    "ttft_ms_p50": 214.2,
+    "ttft_ms_p90": 215.4,
+    "spec": {
+     "drafts": 0,
+     "draft_tokens": 0,
+     "accepted": 0,
+     "acceptance_rate": null,
+     "accepted_tokens_per_step": null,
+     "per_pos_acceptance": {}
+    }
+   },
+   "samples": [
+    "The user wants me to score the response to the prompt \"Explain why the sky is blue.\" The response is \"Because the ocean reflects onto it.\" This is incorrect. The correct explanation is Rayleigh scattering: sunlight is scattered by air molecules, and shorter blue wavelengths are scattered more strongly in all directions, making the sky appear blue. The response gives a wrong cause and is incomplete",
+    "The user wants me to grade the response to the prompt \"What is 17*23?\". The response says \"17*23 = 391.\"\n\nLet me compute: 17*23 = 17*20 + 17*3 = 340 + 51 = 391. Yes, 391 is correct.\n\nThe response is concise and correct. It directly answers the prompt. Helpfulness: high. Correctness: correct. Completeness: fully answers. Score 10? It's a simple arithmetic question; response gives correct answer. Ma"
+   ]
+  },
+  {
+   "category": "chat",
+   "single": {
+    "net_tok_s": 64.4,
+    "mean_decode_tok_s": 65.18,
+    "ttft_ms_mean": 87.0,
+    "spec": {
+     "drafts": 0,
+     "draft_tokens": 0,
+     "accepted": 0,
+     "acceptance_rate": null,
+     "accepted_tokens_per_step": null,
+     "per_pos_acceptance": {}
+    }
+   },
+   "conc8": {
+    "net_tok_s": 284.22,
+    "per_stream_tok_s": 35.54,
+    "ttft_ms_p50": 189.1,
+    "ttft_ms_p90": 194.2,
+    "spec": {
+     "drafts": 0,
+     "draft_tokens": 0,
+     "accepted": 0,
+     "acceptance_rate": null,
+     "accepted_tokens_per_step": null,
+     "per_pos_acceptance": {}
+    }
+   },
+   "samples": [
+    "The user wants a short story about a lighthouse keeper who finds a message in a bottle. This is a creative writing request. I should write a compelling, well-crafted short story. Let me think about the elements:\n\n- Lighthouse keeper: solitary, watchful, tied to the sea\n- Message in a bottle: mystery, connection across distance/time\n- Themes: isolation, connection, longing, perhaps hope or revelati",
+    "The user wants a melancholy poem about the last train of the night. This is a creative writing task. I should write something evocative, with emotional depth, using imagery of night, trains, departure, loneliness, memory, perhaps the passage of time. Let me craft a poem with attention to rhythm and mood.\n\nKey elements to evoke:\n- The last train of the night (late hour, isolation)\n- Melancholy: lon"
+   ]
+  }
+ ]
+}

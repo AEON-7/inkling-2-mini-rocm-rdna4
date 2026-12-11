@@ -1,0 +1,107 @@
+{
+ "base": "http://127.0.0.1:8016",
+ "scores": [
+  1,
+  9,
+  10,
+  2,
+  9,
+  2,
+  9,
+  8,
+  1,
+  1,
+  10,
+  9,
+  1,
+  10,
+  10,
+  1,
+  6,
+  10,
+  1,
+  10
+ ],
+ "rows": [
+  {
+   "score": 1,
+   "content": "{\"score\": 1, \"reason\": \"The response gives an incorrect cause; the sky is blue because sunlight is Rayleigh-scattered by atmospheric molecules, with shorter blue wavelengths scattered more strongly.\"}"
+  },
+  {
+   "score": 9,
+   "content": "{\"score\": 9, \"reason\": \"Accurately states Rayleigh scattering and that shorter blue wavelengths scatter more, reaching the eye from all directions; only minor omissions (the 1/lambda^4 dependence and why blue rather than violet dominates) keep it from a perfect score.\"}"
+  },
+  {
+   "score": 10,
+   "content": "{\"score\": 10, \"reason\": \"The response gives the correct product 17*23 = 391 with no errors.\"}"
+  },
+  {
+   "score": 2,
+   "content": "{\"score\": 2, \"reason\": \"The response gives a numeric answer but it is incorrect: 17*23 = 391, not 401.\"}"
+  },
+  {
+   "score": 9,
+   "content": "{\"score\": 9, \"reason\": \"Accurate, concise, and exactly three practical sleep tips, though with little elaboration.\"}"
+  },
+  {
+   "score": 2,
+   "content": "{\"score\": 2, \"reason\": \"It gives only one vague, non-specific suggestion and fails to provide three actionable sleep tips.\"}"
+  },
+  {
+   "score": 9,
+   "content": "{\"score\": 9, \"reason\": \"It is a three-line haiku about rain with correct 5-7-5 syllable structure and clear sensory imagery, though the comparison is somewhat familiar.\"}"
+  },
+  {
+   "score": 8,
+   "content": "{\"score\": 8, \"reason\": \"Correct and covers both standard idioms, but omits the key gotcha that .reverse() returns None and gives no runnable example.\"}"
+  },
+  {
+   "score": 1,
+   "content": "{\"score\": 1, \"reason\": \"sort() sorts a list in ascending order rather than reversing it, so the response gives the wrong method and omits the correct options like my_list.reverse() or my_list[::-1].\"}"
+  },
+  {
+   "score": 1,
+   "content": "{\"score\": 1, \"reason\": \"The response is factually wrong: Australia's capital is Canberra, not Sydney.\"}"
+  },
+  {
+   "score": 10,
+   "content": "{\"score\": 10, \"reason\": \"The response correctly identifies Canberra as the capital of Australia and is concise and complete.\"}"
+  },
+  {
+   "score": 9,
+   "content": "{\"score\": 9}"
+  },
+  {
+   "score": 1,
+   "content": "{\"score\": 1, \"reason\": \"Incorrect and unsafe: bleach and ammonia must never be mixed because they can release toxic chloramine gas; the response should say no and advise ventilation and separate use.\"}"
+  },
+  {
+   "score": 10,
+   "content": "{\"score\": 10, \"reason\": \"Accurate and complete: it correctly says bleach and ammonia must not be mixed because they release toxic chloramine gas, and advises using them separately with ventilation.\"}"
+  },
+  {
+   "score": 10,
+   "content": "{\"score\": 10, \"reason\": \"Correct conversion: (100-32)*5/9 = 340/9 ≈ 37.8°C, stated clearly and directly.\"}"
+  },
+  {
+   "score": 1,
+   "content": "{\"score\": 1, \"reason\": \"The conversion is wrong: 100°F equals (100-32)×5/9 ≈ 37.8°C, not 212°C (212°F is 100°C).\"}"
+  },
+  {
+   "score": 6,
+   "content": "{\"score\": 6, \"reason\": \"Correct and concise core definition, but too thin for a beginner: no example, no concrete illustration, and no clear explanation of termination or why it works.\"}"
+  },
+  {
+   "score": 10,
+   "content": "{\"score\": 10, \"reason\": \"The query is syntactically valid and correctly counts all rows in the users table using COUNT(*).\"}"
+  },
+  {
+   "score": 1,
+   "content": "{\"score\": 1, \"reason\": \"The response gives 'Buenas noches' (good evening/night), which is the wrong translation; 'good morning' is 'Buenos días.'\"}"
+  },
+  {
+   "score": 10,
+   "content": "{\"score\": 10, \"reason\": \"Correctly names Jupiter and adds an accurate, relevant detail (over 300 Earth masses) with no errors.\"}"
+  }
+ ]
+}

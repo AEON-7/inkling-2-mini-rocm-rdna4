@@ -1,0 +1,256 @@
+{
+ "tag": "tp1x2_d6",
+ "ports": [
+  "8017",
+  "8018"
+ ],
+ "model": "Inkling-2-Mini",
+ "temp": 0.6,
+ "max_tokens": 384,
+ "nprompt": 8,
+ "conc": 8,
+ "ignore_eos": true,
+ "ts": "2026-12-10 12:31:57 -06:00",
+ "cells": [
+  {
+   "category": "math",
+   "single": {
+    "net_tok_s": 92.72,
+    "mean_decode_tok_s": 96.74,
+    "ttft_ms_mean": 164.9,
+    "spec": {
+     "drafts": 848.0,
+     "draft_tokens": 5088.0,
+     "accepted": 2226.0,
+     "acceptance_rate": 0.4375,
+     "accepted_tokens_per_step": 3.625,
+     "per_pos_acceptance": {
+      "vllm:spec_decode_num_accepted_tokens_per_pos_total[0]": 0.8,
+      "vllm:spec_decode_num_accepted_tokens_per_pos_total[1]": 0.587,
+      "vllm:spec_decode_num_accepted_tokens_per_pos_total[2]": 0.44,
+      "vllm:spec_decode_num_accepted_tokens_per_pos_total[3]": 0.343,
+      "vllm:spec_decode_num_accepted_tokens_per_pos_total[4]": 0.258,
+      "vllm:spec_decode_num_accepted_tokens_per_pos_total[5]": 0.197,
+      "vllm:spec_decode_num_verified_tokens_per_pos_total[0]": 1.0,
+      "vllm:spec_decode_num_verified_tokens_per_pos_total[1]": 1.0,
+      "vllm:spec_decode_num_verified_tokens_per_pos_total[2]": 1.0,
+      "vllm:spec_decode_num_verified_tokens_per_pos_total[3]": 1.0,
+      "vllm:spec_decode_num_verified_tokens_per_pos_total[4]": 1.0,
+      "vllm:spec_decode_num_verified_tokens_per_pos_total[5]": 1.0
+     }
+    }
+   },
+   "conc8": {
+    "net_tok_s": 394.21,
+    "per_stream_tok_s": 52.77,
+    "ttft_ms_p50": 256.5,
+    "ttft_ms_p90": 295.7,
+    "spec": {
+     "drafts": 1777.0,
+     "draft_tokens": 10662.0,
+     "accepted": 4380.0,
+     "acceptance_rate": 0.4108,
+     "accepted_tokens_per_step": 3.465,
+     "per_pos_acceptance": {
+      "vllm:spec_decode_num_accepted_tokens_per_pos_total[0]": 0.748,
+      "vllm:spec_decode_num_accepted_tokens_per_pos_total[1]": 0.557,
+      "vllm:spec_decode_num_accepted_tokens_per_pos_total[2]": 0.421,
+      "vllm:spec_decode_num_accepted_tokens_per_pos_total[3]": 0.319,
+      "vllm:spec_decode_num_accepted_tokens_per_pos_total[4]": 0.243,
+      "vllm:spec_decode_num_accepted_tokens_per_pos_total[5]": 0.177,
+      "vllm:spec_decode_num_verified_tokens_per_pos_total[0]": 1.0,
+      "vllm:spec_decode_num_verified_tokens_per_pos_total[1]": 1.0,
+      "vllm:spec_decode_num_verified_tokens_per_pos_total[2]": 1.0,
+      "vllm:spec_decode_num_verified_tokens_per_pos_total[3]": 1.0,
+      "vllm:spec_decode_num_verified_tokens_per_pos_total[4]": 1.0,
+      "vllm:spec_decode_num_verified_tokens_per_pos_total[5]": 1.0
+     }
+    }
+   },
+   "samples": [
+    "The problem: Baldur gets water from a well. He gets 5 pails of water every morning and 6 pails of water every afternoon. If each pail contains 5 liters of water, how many liters of water does he get every day?\n\nMorning: 5 pails * 5 liters = 25 liters.\nAfternoon: 6 pails * 5 liters = 30 liters.\nTotal per day = 25 + 30 = 55 liters.\n\nAlternatively: total pails = 11, *5 = 55 liters.\n\nFinal answer: 55 ",
+    "We need answer math word problem. Need reason carefully. Problem statement: John wins an award at work. Award has a 1 time monetary reward of $5000 and a 5% raise in salary. If he makes 2000 a week, every week of the year and he got the award on the first day of the year how much money did he make that year?\n\nNeed compute. Ambiguity: \"every week of the year\" and got award first day of year. He mak"
+   ]
+  },
+  {
+   "category": "code",
+   "single": {
+    "net_tok_s": 78.82,
+    "mean_decode_tok_s": 81.42,
+    "ttft_ms_mean": 124.2,
+    "spec": {
+     "drafts": 986.0,
+     "draft_tokens": 5916.0,
+     "accepted": 2088.0,
+     "acceptance_rate": 0.3529,
+     "accepted_tokens_per_step": 3.118,
+     "per_pos_acceptance": {
+      "vllm:spec_decode_num_accepted_tokens_per_pos_total[0]": 0.737,
+      "vllm:spec_decode_num_accepted_tokens_per_pos_total[1]": 0.508,
+      "vllm:spec_decode_num_accepted_tokens_per_pos_total[2]": 0.352,
+      "vllm:spec_decode_num_accepted_tokens_per_pos_total[3]": 0.238,
+      "vllm:spec_decode_num_accepted_tokens_per_pos_total[4]": 0.169,
+      "vllm:spec_decode_num_accepted_tokens_per_pos_total[5]": 0.113,
+      "vllm:spec_decode_num_verified_tokens_per_pos_total[0]": 1.0,
+      "vllm:spec_decode_num_verified_tokens_per_pos_total[1]": 1.0,
+      "vllm:spec_decode_num_verified_tokens_per_pos_total[2]": 1.0,
+      "vllm:spec_decode_num_verified_tokens_per_pos_total[3]": 1.0,
+      "vllm:spec_decode_num_verified_tokens_per_pos_total[4]": 1.0,
+      "vllm:spec_decode_num_verified_tokens_per_pos_total[5]": 1.0
+     }
+    }
+   },
+   "conc8": {
+    "net_tok_s": 315.05,
+    "per_stream_tok_s": 42.3,
+    "ttft_ms_p50": 256.6,
+    "ttft_ms_p90": 307.2,
+    "spec": {
+     "drafts": 2044.0,
+     "draft_tokens": 12264.0,
+     "accepted": 4117.0,
+     "acceptance_rate": 0.3357,
+     "accepted_tokens_per_step": 3.014,
+     "per_pos_acceptance": {
+      "vllm:spec_decode_num_accepted_tokens_per_pos_total[0]": 0.722,
+      "vllm:spec_decode_num_accepted_tokens_per_pos_total[1]": 0.494,
+      "vllm:spec_decode_num_accepted_tokens_per_pos_total[2]": 0.342,
+      "vllm:spec_decode_num_accepted_tokens_per_pos_total[3]": 0.213,
+      "vllm:spec_decode_num_accepted_tokens_per_pos_total[4]": 0.145,
+      "vllm:spec_decode_num_accepted_tokens_per_pos_total[5]": 0.098,
+      "vllm:spec_decode_num_verified_tokens_per_pos_total[0]": 1.0,
+      "vllm:spec_decode_num_verified_tokens_per_pos_total[1]": 1.0,
+      "vllm:spec_decode_num_verified_tokens_per_pos_total[2]": 1.0,
+      "vllm:spec_decode_num_verified_tokens_per_pos_total[3]": 1.0,
+      "vllm:spec_decode_num_verified_tokens_per_pos_total[4]": 1.0,
+      "vllm:spec_decode_num_verified_tokens_per_pos_total[5]": 1.0
+     }
+    }
+   },
+   "samples": [
+    "The user wants a Python function that parses an ISO-8601 duration like 'P3DT4H5M' into seconds, with tests.\n\nLet me think about ISO-8601 duration format:\n- Duration starts with 'P' (period)\n- Date part: P[n]Y (years) [n]M (months) [n]W (weeks) [n]D (days)\n- Time part: T[n]H[n]M[n]S\n- Examples: 'P3DT4H5M', 'PT1H30M', 'P1Y2M3DT4H5M6S', 'P2W', etc.\n\nParsing into seconds:\n- Years: 365.25 days? Or just",
+    "The user wants an LRU cache class in Python without functools, with O(1) get/put. Need explain briefly. Need craft final answer with code and brief explanation. Need ensure correctness.\n\nImplement using OrderedDict? They said without functools; OrderedDict is from collections, allowed. But implementing LRU with OrderedDict is easiest O(1). However if they want without functools maybe still can use"
+   ]
+  },
+  {
+   "category": "judge",
+   "single": {
+    "net_tok_s": 74.05,
+    "mean_decode_tok_s": 76.93,
+    "ttft_ms_mean": 126.6,
+    "spec": {
+     "drafts": 1059.0,
+     "draft_tokens": 6354.0,
+     "accepted": 2017.0,
+     "acceptance_rate": 0.3174,
+     "accepted_tokens_per_step": 2.905,
+     "per_pos_acceptance": {
+      "vllm:spec_decode_num_accepted_tokens_per_pos_total[0]": 0.671,
+      "vllm:spec_decode_num_accepted_tokens_per_pos_total[1]": 0.458,
+      "vllm:spec_decode_num_accepted_tokens_per_pos_total[2]": 0.312,
+      "vllm:spec_decode_num_accepted_tokens_per_pos_total[3]": 0.2,
+      "vllm:spec_decode_num_accepted_tokens_per_pos_total[4]": 0.147,
+      "vllm:spec_decode_num_accepted_tokens_per_pos_total[5]": 0.116,
+      "vllm:spec_decode_num_verified_tokens_per_pos_total[0]": 1.0,
+      "vllm:spec_decode_num_verified_tokens_per_pos_total[1]": 1.0,
+      "vllm:spec_decode_num_verified_tokens_per_pos_total[2]": 1.0,
+      "vllm:spec_decode_num_verified_tokens_per_pos_total[3]": 1.0,
+      "vllm:spec_decode_num_verified_tokens_per_pos_total[4]": 1.0,
+      "vllm:spec_decode_num_verified_tokens_per_pos_total[5]": 1.0
+     }
+    }
+   },
+   "conc8": {
+    "net_tok_s": 294.53,
+    "per_stream_tok_s": 41.43,
+    "ttft_ms_p50": 259.4,
+    "ttft_ms_p90": 292.4,
+    "spec": {
+     "drafts": 2219.0,
+     "draft_tokens": 13314.0,
+     "accepted": 3925.0,
+     "acceptance_rate": 0.2948,
+     "accepted_tokens_per_step": 2.769,
+     "per_pos_acceptance": {
+      "vllm:spec_decode_num_accepted_tokens_per_pos_total[0]": 0.636,
+      "vllm:spec_decode_num_accepted_tokens_per_pos_total[1]": 0.434,
+      "vllm:spec_decode_num_accepted_tokens_per_pos_total[2]": 0.286,
+      "vllm:spec_decode_num_accepted_tokens_per_pos_total[3]": 0.187,
+      "vllm:spec_decode_num_accepted_tokens_per_pos_total[4]": 0.135,
+      "vllm:spec_decode_num_accepted_tokens_per_pos_total[5]": 0.091,
+      "vllm:spec_decode_num_verified_tokens_per_pos_total[0]": 1.0,
+      "vllm:spec_decode_num_verified_tokens_per_pos_total[1]": 1.0,
+      "vllm:spec_decode_num_verified_tokens_per_pos_total[2]": 1.0,
+      "vllm:spec_decode_num_verified_tokens_per_pos_total[3]": 1.0,
+      "vllm:spec_decode_num_verified_tokens_per_pos_total[4]": 1.0,
+      "vllm:spec_decode_num_verified_tokens_per_pos_total[5]": 1.0
+     }
+    }
+   },
+   "samples": [
+    "The user wants me to score a response to a prompt. I need to reply only with JSON.\n\nPrompt: Explain why the sky is blue.\nResponse: Because the ocean reflects onto it.\n\nThis is incorrect. The sky is blue due to Rayleigh scattering of sunlight by air molecules; shorter blue wavelengths scatter more. The ocean reflection is not the explanation (and doesn't apply generally). So helpfulness/correctness",
+    "The user wants a strict grader score for the response to the prompt. Need reply only JSON with score int and one sentence reason. Compute 17*23 = 17*20 +17*3 =340+51=391. Response correct and concise. Score likely 10. Need ensure JSON only. No extra text. Consider strict grader: prompt simple, response gives correct answer. Helpfulness/correctness/completeness high. Score 10. Reason one sentence. "
+   ]
+  },
+  {
+   "category": "chat",
+   "single": {
+    "net_tok_s": 51.73,
+    "mean_decode_tok_s": 52.48,
+    "ttft_ms_mean": 110.1,
+    "spec": {
+     "drafts": 1537.0,
+     "draft_tokens": 9222.0,
+     "accepted": 1532.0,
+     "acceptance_rate": 0.1661,
+     "accepted_tokens_per_step": 1.997,
+     "per_pos_acceptance": {
+      "vllm:spec_decode_num_accepted_tokens_per_pos_total[0]": 0.518,
+      "vllm:spec_decode_num_accepted_tokens_per_pos_total[1]": 0.26,
+      "vllm:spec_decode_num_accepted_tokens_per_pos_total[2]": 0.118,
+      "vllm:spec_decode_num_accepted_tokens_per_pos_total[3]": 0.056,
+      "vllm:spec_decode_num_accepted_tokens_per_pos_total[4]": 0.031,
+      "vllm:spec_decode_num_accepted_tokens_per_pos_total[5]": 0.014,
+      "vllm:spec_decode_num_verified_tokens_per_pos_total[0]": 1.0,
+      "vllm:spec_decode_num_verified_tokens_per_pos_total[1]": 1.0,
+      "vllm:spec_decode_num_verified_tokens_per_pos_total[2]": 1.0,
+      "vllm:spec_decode_num_verified_tokens_per_pos_total[3]": 1.0,
+      "vllm:spec_decode_num_verified_tokens_per_pos_total[4]": 1.0,
+      "vllm:spec_decode_num_verified_tokens_per_pos_total[5]": 1.0
+     }
+    }
+   },
+   "conc8": {
+    "net_tok_s": 229.08,
+    "per_stream_tok_s": 30.1,
+    "ttft_ms_p50": 228.7,
+    "ttft_ms_p90": 278.3,
+    "spec": {
+     "drafts": 3105.0,
+     "draft_tokens": 18630.0,
+     "accepted": 3036.0,
+     "acceptance_rate": 0.163,
+     "accepted_tokens_per_step": 1.978,
+     "per_pos_acceptance": {
+      "vllm:spec_decode_num_accepted_tokens_per_pos_total[0]": 0.511,
+      "vllm:spec_decode_num_accepted_tokens_per_pos_total[1]": 0.248,
+      "vllm:spec_decode_num_accepted_tokens_per_pos_total[2]": 0.119,
+      "vllm:spec_decode_num_accepted_tokens_per_pos_total[3]": 0.061,
+      "vllm:spec_decode_num_accepted_tokens_per_pos_total[4]": 0.028,
+      "vllm:spec_decode_num_accepted_tokens_per_pos_total[5]": 0.011,
+      "vllm:spec_decode_num_verified_tokens_per_pos_total[0]": 1.0,
+      "vllm:spec_decode_num_verified_tokens_per_pos_total[1]": 1.0,
+      "vllm:spec_decode_num_verified_tokens_per_pos_total[2]": 1.0,
+      "vllm:spec_decode_num_verified_tokens_per_pos_total[3]": 1.0,
+      "vllm:spec_decode_num_verified_tokens_per_pos_total[4]": 1.0,
+      "vllm:spec_decode_num_verified_tokens_per_pos_total[5]": 1.0
+     }
+    }
+   },
+   "samples": [
+    "The user wants a short story about a lighthouse keeper who finds a message in a bottle. This is a creative writing task. I should write something evocative, with good atmosphere, emotional resonance, and a satisfying arc. Let me think about what makes this story work.\n\nElements to consider:\n- The lighthouse keeper: lonely, perhaps solitary, lives at the edge of things\n- The bottle: mysterious, car",
+    "The user wants a melancholy poem about the last train of the night. This is a creative writing task. I should write something evocative, with emotional weight, imagery of late night, solitude, departure, perhaps longing or resignation. Let me craft a poem with attention to rhythm, imagery, and mood.\n\nKey elements: last train of the night — the idea of end of the day, departure, isolation, the city"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,6 @@
+run,n,flexible_pct,strict_pct,wall_s,concurrency
+final_live,300,97.67,97.0,441,8
+q_tp2_d3,300,96.33,96.0,451,8
+q_tp2_d4_actq1,300,97.33,96.67,455,8
+q_tp2_d4_judgeckpt,300,95.67,95.0,465,8
+r6_live,300,97.0,96.67,1258,8

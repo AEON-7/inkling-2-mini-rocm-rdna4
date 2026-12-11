@@ -1,0 +1,62 @@
+[
+ {
+  "prompt": "In two sentences, what causes the seasons on Earth?",
+  "reasoning_len": 701,
+  "content": "Earth’s axis is tilted about 23.5° as it orbits the Sun. This makes each hemisphere tilt toward or away from the Sun at different times of year, changing sunlight intensity and day length—and thus the seasons.",
+  "finish": "stop",
+  "usage": {
+   "prompt_tokens": 27,
+   "total_tokens": 253,
+   "completion_tokens": 226,
+   "completion_tokens_details": {
+    "reasoning_tokens": 167
+   }
+  },
+  "s": 2.4
+ },
+ {
+  "prompt": "Write a Python function is_prime(n) with a docstring.",
+  "reasoning_len": 1962,
+  "content": "```python\nfrom math import isqrt\n\ndef is_prime(n: int) -> bool:\n    \"\"\"\n    Return True if n is a prime number, otherwise False.\n\n    A prime number is an integer greater than 1 whose only positive\n    divisors are 1 and itself.\n\n    Args:\n        n: An integer to test.\n\n    Returns:\n        True if n is prime, otherwise False.\n\n    Raises:\n        TypeError: If n is not an integer (booleans are rejected).\n    \"\"\"\n    if isinstance(n, bool) or not isinstance(n, int):\n        raise TypeError(\"n must be an integer\")\n\n    if n < 2:\n        return False\n    if n == 2:\n        return True\n    if n % 2 == 0:\n        return False\n\n    for i in range(3, isqrt(n) + 1, 2):\n        if n % i == 0:\n            return False\n    return True\n```",
+  "finish": "stop",
+  "usage": {
+   "prompt_tokens": 30,
+   "total_tokens": 849,
+   "completion_tokens": 819,
+   "completion_tokens_details": {
+    "reasoning_tokens": 571
+   }
+  },
+  "s": 5.9
+ },
+ {
+  "prompt": "Translate to French: The library opens at nine tomorrow morning.",
+  "reasoning_len": 870,
+  "content": "La bibliothèque ouvre à neuf heures demain matin.",
+  "finish": "stop",
+  "usage": {
+   "prompt_tokens": 28,
+   "total_tokens": 264,
+   "completion_tokens": 236,
+   "completion_tokens_details": {
+    "reasoning_tokens": 219
+   }
+  },
+  "s": 2.6
+ },
+ {
+  "prompt": "A train leaves at 3:40 pm and the trip takes 2 h 35 min. When does it arrive? Answer briefly.",
+  "reasoning_len": 956,
+  "content": "6:15 pm.",
+  "finish": "stop",
+  "usage": {
+   "prompt_tokens": 43,
+   "total_tokens": 513,
+   "completion_tokens": 470,
+   "completion_tokens_details": {
+    "reasoning_tokens": 458
+   }
+  },
+  "s": 3.3
+ }
+]

@@ -1,0 +1,12 @@
+Live verification of the r7 judge serve (TP=2, DSpark depth 4, util 0.90, vision on, <=4 images), 2026-12-10.
+Source: bench/test_judge_vision.py plus logprobs, rubric-parity and GSM8K-300 checks.
+
+[PASS] text: 3.6s finish=stop content='The capital of France is Paris.'
+[PASS] image: 2.1s prompt_tokens=98 finish=stop content='Red circle' reasoning_len=181
+[PASS] tool_call: 0.7s finish=tool_calls calls=[('get_weather', '{"city":"Tokyo"}')]
+[PASS] reasoning: 3.5s reasoning_len=469 think_tags_in_content=False content_tail=' $0.05 (5 cents).** ...'
+SUMMARY {"text": true, "image": true, "tool_call": true, "reasoning": true}
+LOGPROBS PASS 32 tokens (top_logprobs=20 with speculative decoding)
+Rubric parity vs r6 (20 prompts, temp 0): 16/20 identical scores, 20/20 within 1 point, mean |diff| 0.20
+GSM8K-300: flex 97.67 / strict 97.00, wall 441 s (r6: 97.00 / 96.67, wall 1258 s)
+Spec counters after verification: acceptance 0.498, 2.99 accepted tokens per step
